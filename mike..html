@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mike Camera Chatbot</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+        }
+
+        .chat-header {
+            background: #000000;
+            color: #ffffff;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #fafafa;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            max-width: 80%;
+            font-size: 1rem;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background: #e1ffc7;
+            align-self: flex-end;
+            border: 1px solid #b3e685;
+        }
+
+        .bot-message {
+            background: #ffffff;
+            align-self: flex-start;
+            border: 1px solid #cccccc;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 2px solid #000000;
+            gap: 10px;
+            background: #ffffff;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #000000;
+            border-radius: 4px;
+        }
+
+        .send-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .send-btn:active {
+            background: #333333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        📸 Mike Camera (Online)
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+            Hello I'm Mike Camera👋. What do you want to talk about? This is actually me messaging, and not an AI😎
+        </div>
+    </div>
+
+    <form class="chat-input-area" id="chatForm" onsubmit="handleMessage(event)">
+        <input type="text" id="userInput" class="chat-input" placeholder="Type a message..." autocomplete="off" required>
+        <button type="submit" class="send-btn">Send</button>
+    </form>
+</div>
+
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+
+    const responses = [
+        "👍",
+        "👎",
+        "📸",
+        "Mike Night 7.17.26🗓️",
+        "Please don't miss Mike Night on July 17th. Its one of my favorite nights of the year."
+    ];
+
+    function handleMessage(event) {
+        event.preventDefault();
+        
+        const messageText = userInput.value.trim();
+        if (!messageText) return;
+
+        appendMessage(messageText, 'user-message');
+        userInput.value = '';
+
+        setTimeout(() => {
+            const randomIndex = Math.floor(Math.random() * responses.length);
+            const botResponse = responses[randomIndex];
+            
+            appendMessage(botResponse, 'bot-message');
+        }, 400); 
+    }
+
+    function appendMessage(text, className) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', className);
+        messageDiv.textContent = text;
+        
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
